@@ -31,7 +31,7 @@ Apple, by default, prevents unknown (downloaded command-line applications that
 are not signed) applications from running.  So we have to permit `mkspiffs`
 to run.
 
-Use `sudo` to remove the *quarantine* flag on `mkspiffs` and then the
+Use `xattr` to remove the *quarantine* flag on `mkspiffs` and then add the
 *execute* permission.
 
 For this process, you will need to enter your user account password.
@@ -69,7 +69,33 @@ be on `/dev/tty.usbserial-1410`.
 ❯ python bin/esptool/esptool.py -p /dev/tty.usbserial-1410 write_flash \
     0x000000 firmware/pixel-3.2-1m_128k.bin \
     0xDB000 firmware/spiffs.bin
+
+esptool.py v2.8
+Serial port /dev/tty.usbserial-1410
+Connecting....
+Detecting chip type... ESP8266
+Chip is ESP8266EX
+Features: WiFi
+Crystal is 26MHz
+MAC: 8c:aa:b5:1b:91:84
+Uploading stub...
+Running stub...
+Stub running...
+Configuring flash size...
+Auto-detected Flash size: 4MB
+Flash params set to 0x0340
+Compressed 445040 bytes to 312111...
+Wrote 445040 bytes (312111 compressed) at 0x00000000 in 30.2 seconds (effective 117.7 kbit/s)...
+Hash of data verified.
+Compressed 131072 bytes to 60612...
+Wrote 131072 bytes (60612 compressed) at 0x000db000 in 5.9 seconds (effective 178.7 kbit/s)...
+Hash of data verified.
+
+Leaving...
+Hard resetting via RTS pin...
 ```
+
+That's it, there's no step 3!
 
 ## Troubleshooting
 
