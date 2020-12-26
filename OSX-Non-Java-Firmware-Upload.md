@@ -1,5 +1,3 @@
-# OSX Non-Java Firmware Upload
-
 *Difficulty: Intermediate*
 
 The ESPixelStick package provides a ZIP file which includes a Java tool,
@@ -18,9 +16,10 @@ driver packages, and we can just proceed with the upload.
 If you are minimally proficient in using the command-line, you can flash the
 device with no additional tools.
 
-Once you modify `spiffs/config.json` (not covered here), open **Terminal** and
-change to the directory where the extracted files are, in this example, we
-have extracted the files after we downloaded them.
+## Preparation
+
+You will need to modify `spiffs/config.json` (not covered here), open
+**Terminal** and change to the directory where the extracted files are.
 
 ```bash
 ❯ cd Downloads/ESPixelStick_Firmware-3.2/
@@ -59,13 +58,25 @@ the device.
 
 ## Upload the firmware
 
-Catalina and Big Sur now include the CH340 chip drivers that are used by a
-number of Arduino compatible boards, including the provided Wemos D1 mini, to
-provide USB connectivity, there is no need to install any driver packages, and
-we can just proceed with the upload.
+This will write your newly created *spiffs* filesystem along with the
+official firmware to your device.
+
+On Catalina (10.15), your device will most likely be on
+`/dev/cu.usbserial-1410`. On Big Sur (11), your Arduino device should
+be on `/dev/tty.usbserial-1410`.
 
 ```bash
 ❯ python bin/esptool/esptool.py -p /dev/tty.usbserial-1410 write_flash \
     0x000000 firmware/pixel-3.2-1m_128k.bin \
     0xDB000 firmware/spiffs.bin
+```
+
+## Troubleshooting
+
+If your upload fails, it is possible that your device is on a different
+port.  That is ok, after plugging it in, you can find it easily.
+
+```bash
+❯ ls /dev/*usb*
+/dev/tty.usbserial-1420
 ```
