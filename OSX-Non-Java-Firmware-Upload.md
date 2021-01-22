@@ -37,7 +37,7 @@ Use `xattr` to remove the *quarantine* flag on `mkspiffs` and then add the
 For this process, you will need to enter your user account password.
 
 ```bash
-❯ sudo xattr -d com.apple.quarantine /bin/macos/esp8266/mkspiffs
+❯ sudo xattr -d com.apple.quarantine ./bin/macos/esp8266/mkspiffs
 Password:
 ❯ chmod +x ./bin/macos/esp8266/mkspiffs
 ```
