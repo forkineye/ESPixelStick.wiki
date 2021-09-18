@@ -195,7 +195,8 @@ ESP8266-12F platforms:
 
 ESP32 platforms:
 
-- Two Serial / Pixel outputs
+- 2 Serial
+- 6 Pixel outputs
 - 8 Relay outputs
 - 16 PWM Outputs (I2C bus)
 
