@@ -123,19 +123,21 @@ Here is an example of a Play List File:
 
 ### MQTT Support
 
-MQTT can be configured via the web interface.  When enabled, a payload of "ON" will tell the ESPixelStick to override any incoming E1.31 data with MQTT data.  When a payload of "OFF" is received, E1.31 processing will resume.  The configured topic is used for state, and the command topic will be the state topic appended with ```/set```.
+MQTT can be configured via the web interface.  Payloads for commands and state follow the Home Assistant [MQTT Light](https://www.home-assistant.io/integrations/light.mqtt/#json-schema) JSON Schema. The configured topic is used for state and the command topic will be a sub-topic appended with ```/set```.  There is a ```/status``` sub-topic as well used for LWT and will be either ```online``` at boot or ```offline``` when LWT is triggered.
 
-For example, if you enter ```porch/esps``` as the topic, the state can be queried from ```porch/esps``` and commands can be sent to ```porch/esps/set```
+The default topic is unique and generated from your hardware MAC address, for example: ```forkineye/esps-a1c2d3``` would contain state. ```forkineye/esps-a1c2d3/set``` would be used for setting state and ```forkineye/esps-a1c2d3/status``` would be used for LWT / availability status.
 
-If using [Home Assistant](https://home-assistant.io/), it is recommended to enable Home Assistant Discovery in the MQTT configuration.  Your ESPixelStick along with all effects will be automatically imported as an entity within Home Assistant utilzing "Device ID" as the friendly name.  For manual configuration, you can use the following as an example.  When disabling Home Assistant Discovery, ESPixelStick will attempt to remove its configuration entry from your MQTTT broker.
+If using [Home Assistant](https://home-assistant.io/), it is recommended to enable Home Assistant Discovery in the MQTT configuration.  When doing so, your ESPixelStick will be automatically added into Home Assistant as a [MQTT Light](https://www.home-assistant.io/integrations/light.mqtt/#json-schema) utilizing the JSON schema with all effects available and using "Device ID" as the name. When disabling Home Assistant Discovery, ESPixelStick will attempt to remove its configuration entry from your MQTTT broker.
+
+For manual configuration, you can use the following as an example.  
 
 ```yaml
 light:
   - platform: mqtt
     schema: json
     name: "Front Porch ESPixelStick"
-    state_topic: "porch/esps"
-    command_topic: "porch/esps/set"
+    state_topic: "forkineye/esps-a1c2d3"
+    command_topic: "forkineye/esps-a1c2d3/set"
     brightness: true
     rgb: true
     effect: true
@@ -158,8 +160,8 @@ light:
   - platform: mqtt
     schema: json
     name: "Porch ESPixelStick"
-    state_topic: "porch/esps"
-    command_topic: "porch/esps/set"
+    state_topic: "forkineye/esps-a1c2d3"
+    command_topic: "forkineye/esps-a1c2d3/set"
     effect: playFseq
     filename: NameOfFileToPlay
     count: 5
@@ -168,13 +170,13 @@ light:
 Here's an example using the mosquitto_pub command line tool:
 
 ```bash
-mosquitto_pub -t porch/esps/set -m '{"state":"ON","color":{"r":255,"g":128,"b":64},"brightness":255,"effect":"solid","reverse":false,"mirror":false}'
+mosquitto_pub -t forkineye/esps-a1c2d3/set -m '{"state":"ON","color":{"r":255,"g":128,"b":64},"brightness":255,"effect":"solid","reverse":false,"mirror":false}'
 ```
 
 An example of playing a file three times:
 
 ```bash
-mosquitto_pub -t porch/esps/set -m '{"state":"ON","brightness":255,"effect":"playFseq","filename":"ESPTuneToTest.fseq","count":3}'
+mosquitto_pub -t forkineye/esps-a1c2d3/set -m '{"state":"ON","brightness":255,"effect":"playFseq","filename":"ESPTuneToTest.fseq","count":3}'
 ```
 
 ### Additional Input Features
