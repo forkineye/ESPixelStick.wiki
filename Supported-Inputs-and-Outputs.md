@@ -227,11 +227,11 @@ We support an output configuration that drives up to eight (8) relay outputs.
 
 We support up to 16 PWM outputs via the I2C bus. Each output can be configured to map the 8 bit channel intensity values to 4096 PWM timings.
 PWM is supported via the PCM9685 16 channel PWM output module.
-This CAN be used to drive DC SSRs to support upto 5 dumb RGB light strings.
+This CAN be used to drive DC SSRs to support up to 5 dumb RGB light strings.
 
 ### Output Pin Mapping
 
-The outputs are configured via the web interface and map differently depending on which platform you are on.
+The outputs are configured via the web interface and map differently depending on which platform you are on. Depending on the platform, some output pins cab be changed when Advanced mode is enabled via the Admin tab. 
 
 ESP8266:
 - Output 1 ```GPIO2```
