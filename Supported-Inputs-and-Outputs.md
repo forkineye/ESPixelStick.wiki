@@ -234,7 +234,7 @@ This CAN be used to drive DC SSRs to support upto 5 dumb RGB light strings.
 The outputs are configured via the web interface and map differently depending on which platform you are on.
 
 ESP8266:
-- Output 1 ```GPIO0```
+- Output 1 ```GPIO2```
 - Output 2 ```GPIO10 / configurable```
 
 ESP32:
