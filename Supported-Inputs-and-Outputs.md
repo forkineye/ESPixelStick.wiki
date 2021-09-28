@@ -187,7 +187,7 @@ The input channels will respond to FPP and xLights discovery requests. xLights a
 
 The ESPixelStick firmware can generate the following outputs from incoming data streams, however your hardware must support the physical interface.
 
-ESP8266-12F platforms:
+ESP8266 Platforms:
 
 - Single Serial / Pixel output
 - 8 Relay Outputs
@@ -206,6 +206,8 @@ Each Serial / Pixel output can be configured to support any of the output protoc
 
 - WS2811 / WS2812 / WS2812b (WS281x)
 - GE Color Effects
+- WS2801 (ESP32 Only)
+- APA-102 (ESP32 Only)
 
 ### Serial Protocols
 
@@ -226,3 +228,29 @@ We support an output configuration that drives up to eight (8) relay outputs.
 We support up to 16 PWM outputs via the I2C bus. Each output can be configured to map the 8 bit channel intensity values to 4096 PWM timings.
 PWM is supported via the PCM9685 16 channel PWM output module.
 This CAN be used to drive DC SSRs to support upto 5 dumb RGB light strings.
+
+### Output Pin Mapping
+
+The outputs are configured via the web interface and map differently depending on which platform you are on.
+
+ESP8266:
+- Output 1 ```GPIO0```
+- Output 2 ```GPIO10 / configurable```
+
+ESP32:
+- Output 1 ```GPIO2```
+- Output 2 ```GPIO13```
+- Output 3 ```GPIO12```
+- Output 4 ```GPIO14```
+- Output 5 ```GPIO32```
+- Output 6 ```GPIO33```
+- Output 7 ```GPIO15 (data) GPIO25 (clock)```
+- Output 8 ```GPIO10 / configurable```
+
+ESP32 CAM:
+- Output 1 ```GPIO0```
+- Output 2 ```GPIO1```
+- Output 3 ```GPIO3```
+- Output 4 ```GPIO16```
+- Output 5 ```GPIO15 (data) GPIO25 (clock)```
+- Output 6 ```GPIO10 / configurable```
