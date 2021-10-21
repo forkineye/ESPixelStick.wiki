@@ -235,7 +235,7 @@ The outputs are configured via the web interface and map differently depending o
 
 ESP8266:
 - Output 1 ```GPIO2```
-- Output 2 ```GPIO10 / configurable```
+- Output 2 ```configurable```
 
 ESP32:
 - Output 1 ```GPIO2```
@@ -245,12 +245,11 @@ ESP32:
 - Output 5 ```GPIO32```
 - Output 6 ```GPIO33```
 - Output 7 ```GPIO15 (data) GPIO25 (clock)```
-- Output 8 ```GPIO10 / configurable```
+- Output 8 ```configurable```
 
 ESP32 CAM:
 - Output 1 ```GPIO0```
 - Output 2 ```GPIO1```
 - Output 3 ```GPIO3```
 - Output 4 ```GPIO16```
-- Output 5 ```GPIO15 (data) GPIO25 (clock)```
-- Output 6 ```GPIO10 / configurable```
+- Output 5 ```configurable```
