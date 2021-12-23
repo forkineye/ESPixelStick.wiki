@@ -1,12 +1,10 @@
-*Difficulty: Intermediate*
-
 The ESPixelStick package provides a ZIP file which includes a Java tool,
 `ESPSFlashTool.jar`, which is meant to handle programming the initial
 configuration (WiFi network details, etc.) and flashing the whole package to
 the Wemos D1 Mini.
 
-There are quite a number of security hoops to jump through even on MacOSX
-Catalina, least of which is installing Java.
+Without using one of the following methods, there will be some security hoops to
+jump through and java may need to be installed 
 
 Catalina (OSX 10.15) and Big Sur (OSX 11) now include the CH340 chip drivers
 that are used by a number of Arduino compatible boards, including the provided
@@ -16,6 +14,45 @@ driver packages, and we can just proceed with the upload.
 If you are minimally proficient in using the command-line, you can flash the
 device with no additional tools.
 
+# Java GUI Method
+
+## Background
+To use the GUI without getting multiple security warnings, you will need to remove the quarantine file attribute from the zip file before it is extracted. This gets added automatically when downloaded from the web browser. You can read more about them at this article from [Eclectic Light Company](https://eclecticlight.co/2017/08/14/show-me-your-metadata-extended-attributes-in-macos-sierra/)
+
+The gist is:
+
+Open a command line prompt
+Change to the directory where the download is
+Run xattr to remove quarantine attribute
+Extract the files
+Plugin the D1 board, after removing it from the ESPixel Stick board, using a micro USB cable
+Run the flash tool
+
+## Steps
+
+The below assumes the download is saved in the default Downloads directory and beta4 was used.
+
+Open **Terminal** (You can press ''Command-Space'' and type ''Terminal'' as a quick shortcut, versus navigating to the app under Utilities). 
+
+From the command line, perform the following
+
+```bash
+> cd Downloads
+> xattr -d com.apple.quarantine ESPixelStick_Firmware-4.0-beta4.zip
+```
+Using **Finder**, extract the zip file.  
+Run ESPSFlashTool.jar by double clicking on it.  
+Click the Serial Port dropdown and pick: cu.usbserial-14410 - USB Serial  
+Click the Upload button  
+Done! 
+
+## Possible Issues
+- Not all USB cables have the data lines, as they are used only for simple chargers. Swap the cable out if the flash tool doesn't list the correct USB serial port.
+- If the board is plugged in after starting the flash tool, the correct serial port won't be listed in the drop down. Any selection that mentions bluetooth is incorrect.
+- The serial port may have a number different than 14410, which is fine.  
+
+# Command Line Method
+ 
 ## Preparation
 
 You will need to modify `spiffs/config.json` (not covered here), open
