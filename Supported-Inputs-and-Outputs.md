@@ -34,9 +34,11 @@ Effect engine provides a list of effects and colors for the effects. Effects wil
 
 FPP / FSEQ support allows the ESP to play files stored on a local SD card. The configuration allows the SPI pins used for the SD Card to be set.
 
-- When the "FSEQ File to Play" configuration parameter is set to "Play Remote Sequence", the ESP will respond to FPP Sync and play commands.
+- When the "FSEQ File to Play" configuration parameter is set to "Play Remote Sequence", the ESP will respond to FPP Sync and play commands. 
 - When the "FSEQ File to Play" configuration parameter is set to one of the files stored on the ESP, the ESP will play that file on an endless loop.
 - When the "FSEQ File To Play" configuration parameter is set to a file with a .pl extension, the file will be parsed and used to control a set of actions performed by the FPP Play List Player.
+
+NOTE: The ESP will only be discoverable on the network when set to "Play Remote Sequence." When a file is selected controllers will not see the ESP.
 
 #### Play List
 
