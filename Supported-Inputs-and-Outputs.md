@@ -40,6 +40,16 @@ FPP / FSEQ support allows the ESP to play files stored on a local SD card. The c
 
 NOTE: The ESP will only be discoverable on the network when set to "Play Remote Sequence." When a file is selected controllers will not see the ESP.
 
+Button control is provided for the effects and local file play functionality. When trigger effect/file is enabled:
+* Button configuration:
+> * GPIO is configurable. GPIO 0 is the default
+> * Long press vs Short press time is configurable. 2s default
+> * Active state (high low) is configurable. Active low is the default
+> * Internal pullup is automatically applied to the GPIO
+* Press Actions
+> * Long Press (greater than timeout) - Toggle effect/file on/off (play/dark)
+> * Short Press (less than timeout) - Move to next effect / file
+
 #### Play List
 
 The ESPixelstick can follow a set of instructions found in a play list file. A playlist file can have any name and up to 20 actions to take. Play List actions are one of the following:
