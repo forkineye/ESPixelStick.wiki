@@ -237,10 +237,10 @@ We support an output configuration that drives up to eight (8) relay outputs.
 - Each output can be controlled using HTTP messages
   - Enable HTTP control on the relay control table
   - Send the ESP an http message in the form of IP/relay/RelayNumber/intensity
-   - RelayNumber - The number of the output you want to change
-   - intensity
-    - A number between 0 and 255
-    - the word on (same as intensity 255) or the word off (same as intensity 0)
+    - RelayNumber - The number of the output you want to change
+    - intensity
+      - A number between 0 and 255
+      - the word on (same as intensity 255) or the word off (same as intensity 0)
 
 
 ### PWM Outputs
