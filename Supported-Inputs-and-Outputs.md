@@ -234,6 +234,14 @@ We support an output configuration that drives up to eight (8) relay outputs.
 - Each relay output can be configured to be active high or active low.
 - The channel intensity trip point (on/off) is configurable per output.
 - The GPIO for each output is configurable
+- Each output can be controlled using HTTP messages
+  - Enable HTTP control on the relay control table
+  - Send the ESP an http message in the form of IP/relay/RelayNumber/intensity
+   - RelayNumber - The number of the output you want to change
+   - intensity
+    - A number between 0 and 255
+    - the word on (same as intensity 255) or the word off (same as intensity 0)
+
 
 ### PWM Outputs
 
